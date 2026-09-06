@@ -101,30 +101,34 @@ const cleanAndReseed = async () => {
   }
 };
 
-const keepAlive = async () => {
-  try {
-    const response = await fetch(`${process.env.SERVER_URL || 'http://localhost:5000'}/api/health`);
-    const data = (await response.json()) as { status: string };
-    console.log(`💓 Keep-alive ping: ${data.status}`);
-  } catch (error) {
-    console.error('❌ Keep-alive ping failed:', error);
-  }
-};
+// const keepAlive = async () => {
+//   try {
+//     const response = await fetch(`${process.env.SERVER_URL || 'http://localhost:5000'}/api/health`);
+//     const data = (await response.json()) as { status: string };
+//     console.log(`💓 Keep-alive ping: ${data.status}`);
+//   } catch (error) {
+//     console.error('❌ Keep-alive ping failed:', error);
+//   }
+// };
 
 export const startCronJobs = () => {
   // Keep server alive every 14 minutes
-  cron.schedule('*/14 * * * *', () => {
-    console.log('💓 Running keep-alive ping...');
-    keepAlive();
-  });
+  // cron.schedule('*/14 * * * *', () => {
+  //   console.log('💓 Running keep-alive ping...');
+  //   keepAlive();
+  // });
 
   // Clean and reseed every 12 hours
-  cron.schedule('0 0,12 * * *', () => {
-    console.log('🧹 Running 12-hour cleanup job...');
+  // cron.schedule('0 0,12 * * *', () => {
+  //   console.log('🧹 Running 12-hour cleanup job...');
+  //   cleanAndReseed();
+  // });
+  cron.schedule('*/10 * * * * *', () => {
+    console.log('🧹 Running 10-second cleanup job...');
     cleanAndReseed();
   });
 
   console.log('✅ Cron jobs started');
-  console.log('   💓 Keep-alive: every 14 minutes');
+  // console.log('   💓 Keep-alive: every 14 minutes');
   console.log('   🧹 Cleanup: every 12 hours (00:00 & 12:00)');
 };
